@@ -1,6 +1,6 @@
 import requests
 
-class Payload:
+class ZapPayload:
     def __init__(self, player: str, duration: int, intensity: bool) -> None:
         self.player: str = player
         self.duration: int = duration
@@ -16,7 +16,7 @@ class Payload:
         return json
 
 
-def send_payload(ip: str, payload: Payload) -> None:
+def send_payload(ip: str, payload: ZapPayload) -> None:
     url: str = ip + "/webhook"
     json: dict[str, str] = payload.as_json()
 

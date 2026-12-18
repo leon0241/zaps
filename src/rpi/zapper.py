@@ -1,6 +1,12 @@
 from time import sleep
 from gpiozero import OutputDevice
 from gpiozero.boards import CompositeOutputDevice
+from gpiozero.pins.mock import MockFactory
+
+from dotenv import load_dotenv
+import os
+
+_ = load_dotenv()
 
 player_to_relay_numbers = {
     "L": [0, 1],
@@ -14,11 +20,16 @@ def create_relays():
 
     output = {}
     for player in player_to_relay_numbers.keys():
-        device = CompositeOutputDevice(
-            OutputDevice(player_to_relay_numbers[player][0]),
-            OutputDevice(player_to_relay_numbers[player][1])
-        )
-        device.on
+        # .env disable rpi to stop crashing when no rpi connected
+        if os.getenv("DISABLE_RPI") == "1":
+            device = MockFactory()
+        else:
+            device = CompositeOutputDevice(
+                    OutputDevice(player_to_relay_numbers[player][0]),
+                    OutputDevice(player_to_relay_numbers[player][1])
+                    )
+
+            device.on
 
         output[player] = device
 

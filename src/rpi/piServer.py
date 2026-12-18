@@ -1,6 +1,10 @@
 from zapper import zapper
 from flask import Flask, request, jsonify
 
+from dotenv import load_dotenv
+import os
+
+_ = load_dotenv()
 
 
 piServer = Flask(__name__)
@@ -15,8 +19,11 @@ def webhook():
 
     # Run your own Python logic here
     if isinstance(data, dict):
-        returnMessage =zapper(**data)
-        return jsonify({"status": "success", "returnMessage":returnMessage}), 200
+        if os.getenv("DISABLE_RPI") == "1":
+            return jsonify({"status": "success", "returnMessage":"yep"}), 200
+        else:
+            returnMessage =zapper(**data)
+            return jsonify({"status": "success", "returnMessage":returnMessage}), 200
     else:
         return jsonify({"status": "success", "returnMessage":"womp womp"}), 500
     
