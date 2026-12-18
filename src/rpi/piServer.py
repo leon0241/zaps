@@ -15,10 +15,14 @@ def webhook():
 
     # Run your own Python logic here
     if isinstance(data, dict):
-        returnMessage =zapper(data)
+        returnMessage =zapper(**data)
         return jsonify({"status": "success", "returnMessage":returnMessage}), 200
     else:
         return jsonify({"status": "success", "returnMessage":"womp womp"}), 500
     
+    
+    
+    
+    
 if __name__ == "__main__":
-    piServer.run(host="127.0.0.1", port=5000)
+    piServer.run(host="127.0.0.1", port=5000, threaded=False)

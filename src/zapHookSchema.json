@@ -8,11 +8,11 @@
             "description":" the name of the player who should be Zapped",
             "type": "string"
         },
-        "zap duration": {
+        "duration": {
             "description": " the length of time that the player should be zapped for in seconds",
             "type": "float"
         },
-        "high intensity": {
+        "bigboy": {
             "description": " should the player be zapped at high, true for high intensity, false for low intensity",
             "type": "boolean"
         }
