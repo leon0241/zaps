@@ -9,8 +9,8 @@ class Payload:
     def as_json(self) -> dict[str, str]:
         json: dict[str, str] = {
                 "player": self.player,
-                "zap duration": str(self.duration),
-                "high intensity": str(self.intensity)
+                "duration": str(self.duration),
+                "bigboy": str(self.intensity)
                 }
         
         return json
