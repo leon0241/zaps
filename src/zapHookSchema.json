@@ -1,0 +1,21 @@
+{
+    "$schema": "",
+    "title":"zap Hook Schema",
+    "description":" webhook format for the zap events",
+    "type": "object",
+    "properties":{
+        "player":{
+            "description":" the name of the player who should be Zapped",
+            "type": "string"
+        },
+        "zap duration": {
+            "description": " the length of time that the player should be zapped for in seconds",
+            "type": "float"
+        },
+        "high intensity": {
+            "description": " should the player be zapped at high, true for high intensity, false for low intensity",
+            "type": "boolean"
+        }
+
+    }
+}
